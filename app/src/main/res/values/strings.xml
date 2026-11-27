@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 按钮文案统一 2 字；说明性文字不受此限 -->
+    <string name="app_name">纸匠</string>
+    <string name="tagline">纯本地 · 不联网 · 无账号</string>
+
+    <string name="take_photo">拍照</string>
+    <string name="import_images">导入</string>
+    <string name="merge_docs">合并</string>
+    <string name="recent_docs">文档</string>
+    <string name="empty_docs">还没有文档。拍一张纸质文件开始吧。</string>
+    <string name="permission_note">权限：相机、文件（仅旧系统）。无网络，无后台。</string>
+    <string name="camera_denied">未获得相机权限，拍照不可用；仍可导入图片。</string>
+    <string name="no_camera">本机没有可用相机，请导入图片。</string>
+    <string name="capture">拍照</string>
+    <string name="flash">闪光</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="yes">确定</string>
+
+    <string name="rotate">旋转</string>
+    <string name="grayscale">黑白</string>
+    <string name="enhance">增强</string>
+    <string name="reset">重置</string>
+    <string name="save_page">存 %1$d 页</string>
+    <string name="save_one_page">存 1 页</string>
+    <string name="finish">完成</string>
+
+    <string name="add_page">添页</string>
+    <string name="export_pdf">PDF</string>
+    <string name="export_images">图片</string>
+    <string name="share">分享</string>
+    <string name="delete_doc">删除</string>
+    <string name="saved_to">已保存到下载目录：%1$s</string>
+    <string name="export_failed">导出失败：%1$s</string>
+    <string name="page_format">第 %1$d / %2$d 页 · 拖动四角框选</string>
+    <string name="auto_edge">找边</string>
+    <string name="curve_off">展平</string>
+    <string name="curve_on">还原</string>
+    <string name="auto_edge_ok">已找到纸张边缘，可微调四角</string>
+    <string name="auto_edge_fail">未找到清晰边缘，请手动框选</string>
+    <string name="curve_need_edge">请先找边，且需检测到明显弯曲</string>
+    <string name="new_doc">新扫描 %1$s</string>
+    <string name="doc_meta">%1$d 页 · %2$s</string>
+    <string name="confirm_delete">确定删除这个文档吗？此操作不可恢复。</string>
+
+    <!-- 重拍 -->
+    <string name="retake">重拍</string>
+
+    <!-- 单页操作 -->
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="delete_page">删页</string>
+    <string name="confirm_delete_page">删除第 %1$d 页？此操作不可恢复。</string>
+    <string name="page_deleted">已删除第 %1$d 页</string>
+    <string name="page_moved">已调序</string>
+
+    <!-- 改名 -->
+    <string name="rename_doc">改名</string>
+    <string name="doc_name_hint">名称</string>
+    <string name="name_empty">名称不能为空</string>
+    <string name="renamed">已改名</string>
+
+    <!-- 合并：按钮 2 字，正文与命名提示可长 -->
+    <string name="merge_hint">勾选要合并的文档（至少 2 个）。按扫描时间先后拼接，原文档保留。</string>
+    <string name="merge_need_two">请至少选择 2 个文档</string>
+    <string name="merge_name_title">命名</string>
+    <string name="merged_name">合并 %1$s</string>
+    <string name="merged_default">合并文档</string>
+    <string name="merge_done">已合并为 %1$d 页，原文档已保留</string>
+
+    <!-- 系统分享 -->
+    <string name="share_title">分享方式</string>
+    <string name="share_pdf">PDF</string>
+    <string name="share_images">图片</string>
+    <string name="share_no_pages">没有可分享的页面</string>
+    <string name="share_failed">分享失败：%1$s</string>
+</resources>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ===== 权限白名单：全应用只有下面三类，且均为功能所需 ===== -->
+
+    <!-- 1. 相机：应用内取景拍照 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 2. 文件：仅在旧系统读取本地图片；Android 13+ 改用系统文件选择器，不需要此权限 -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- 3. 文件：仅在 Android 9 及以下写入公共目录；Android 10+ 使用 MediaStore -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- 无相机设备时仍可安装，仅隐藏拍照入口 -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+
+    <!-- 没有 INTERNET / ACCESS_NETWORK_STATE / 定位 / 麦克风 / 通讯录 / 蓝牙等权限 -->
+    <!-- 没有 SERVICE / RECEIVER / 自定义权限 / queries / 外部 VIEW / SEND 意图入口 -->
+    <!-- 唯一的 provider 是 FileProvider：exported=false、无 intent-filter， -->
+    <!-- 仅在用户点「分享」时把 cacheDir/share 下的临时副本授权给所选应用。 -->
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PaperForgeLite"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".CameraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".EditActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".DocumentActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 系统分享：仅授予一次性读权限，路径白名单见 @xml/file_paths -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>
